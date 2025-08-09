@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Welcome {{ request.user.username }}</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  {% for hotel in hotels %}
+    <div class="bg-white rounded-lg shadow p-4">
+      {% if hotel.image %}
+        <img src="{{ hotel.image.url }}" alt="{{ hotel.name }}" class="w-full h-40 object-cover rounded mb-3">
+      {% endif %}
+      <h3 class="text-lg font-semibold">{{ hotel.name }}</h3>
+      <p class="text-gray-600">{{ hotel.location }}</p>
+      <p class="text-sm text-gray-500 mt-2">{{ hotel.description|truncatechars:100 }}</p>
+    </div>
+  {% empty %}
+    <p>No hotels available at the moment.</p>
+  {% endfor %}
+</div>
+
+<div class="mt-6">
+  <a href="{% url 'room_list' %}" class="text-blue-600 underline">View Available Rooms</a><br>
+  <a href="{% url 'booking_history' %}" class="text-blue-600 underline">My Bookings</a><br>
+  {% if request.user.is_staff %}
+    <a href="{% url 'staff_dashboard' %}" class="text-blue-600 underline">Staff Dashboard</a><br>
+  {% endif %}
+  <a href="{% url 'logout' %}" class="text-red-600 underline">Logout</a>
+</div>
+
+{% endblock %}
